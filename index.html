@@ -1,0 +1,780 @@
+<!--
+==============================================
+GITHUB PAGES DEPLOYMENT — 3 STEPS
+==============================================
+1. Create a new repo on GitHub named "eon-pitch" (or any name).
+2. Upload this file as "index.html" to the repo root.
+3. Go to Settings → Pages → Source → select "main" branch → Save.
+   Your site will be live at: https://[your-username].github.io/eon-pitch/
+==============================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepthi Rajesh → Eon Health | Jr. Data Analyst Intern</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00B8A0;
+    --teal-dark: #008C7C;
+    --teal-light: #E6F7F5;
+    --navy: #0B1F3A;
+    --navy-mid: #1A3255;
+    --slate: #4A5568;
+    --mist: #F4F8FA;
+    --white: #FFFFFF;
+    --accent: #FF6B4A;
+    --gold: #F5A623;
+    --border: #D1E4E0;
+    --font-serif: 'DM Serif Display', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --shadow-sm: 0 1px 3px rgba(11,31,58,0.08);
+    --shadow-md: 0 4px 20px rgba(11,31,58,0.10);
+    --shadow-lg: 0 12px 48px rgba(11,31,58,0.14);
+    --radius: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--navy);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-logo { font-family: var(--font-serif); font-size: 1.1rem; color: var(--navy); }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: .85rem; font-weight: 500; color: var(--slate); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: #fff; font-size: .85rem; font-weight: 600;
+    padding: .5rem 1.25rem; border-radius: 6px; text-decoration: none;
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--teal-dark); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    gap: 4rem; padding: 100px 8% 80px;
+    background: linear-gradient(135deg, #0B1F3A 0%, #1A3255 60%, #0D4B40 100%);
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(0,184,160,.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -40px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(0,184,160,.10) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(0,184,160,.15); border: 1px solid rgba(0,184,160,.3);
+    color: var(--teal); font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; padding: .35rem .9rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '●'; font-size: .55rem; }
+  .hero-content h1 {
+    font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem);
+    color: #fff; line-height: 1.15; margin-bottom: 1.25rem;
+  }
+  .hero-content h1 em { color: var(--teal); font-style: normal; }
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,.75); line-height: 1.65;
+    margin-bottom: 2rem; max-width: 520px;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: #fff; font-weight: 600; font-size: .95rem;
+    padding: .8rem 1.8rem; border-radius: 8px; text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0,184,160,.4);
+    transition: background .2s, transform .15s, box-shadow .2s;
+    display: inline-flex; align-items: center; gap: .5rem;
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,184,160,.45); }
+  .btn-secondary {
+    background: rgba(255,255,255,.1); color: #fff; font-weight: 500; font-size: .95rem;
+    padding: .8rem 1.8rem; border-radius: 8px; text-decoration: none; border: 1px solid rgba(255,255,255,.2);
+    transition: background .2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,.18); }
+
+  /* Stats panel */
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: grid; grid-template-rows: auto auto; gap: 1.5rem;
+  }
+  .stat-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    backdrop-filter: blur(8px);
+    animation: fadeUp .6s ease both;
+  }
+  .stat-card:nth-child(2) { animation-delay: .1s; }
+  .stat-card:nth-child(3) { animation-delay: .2s; }
+  .stat-card .stat-num {
+    font-family: var(--font-serif); font-size: 2.2rem; color: var(--teal);
+    line-height: 1;
+  }
+  .stat-card .stat-label { font-size: .82rem; color: rgba(255,255,255,.65); margin-top: .3rem; }
+  .stat-card .stat-context { font-size: .88rem; color: rgba(255,255,255,.85); margin-top: .6rem; }
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding: 90px 6% 60px; }
+    .hero-stats { grid-template-rows: auto; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 540px) { .hero-stats { grid-template-columns: 1fr; } }
+
+  /* ── SECTION BASE ── */
+  section { padding: 80px 8%; }
+  .section-label {
+    display: inline-block;
+    font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--navy); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-subtitle { font-size: 1rem; color: var(--slate); max-width: 600px; line-height: 1.65; }
+
+  /* ── COMPANY UNDERSTANDING ── */
+  #company { background: var(--mist); }
+  .company-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem;
+    align-items: start;
+  }
+  .company-stat-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem;
+  }
+  .cstat {
+    background: var(--white); border-radius: var(--radius); padding: 1.25rem 1rem;
+    text-align: center; border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  }
+  .cstat .n { font-family: var(--font-serif); font-size: 1.6rem; color: var(--teal); }
+  .cstat .l { font-size: .78rem; color: var(--slate); margin-top: .25rem; }
+  .company-insight {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: var(--radius); padding: 2rem;
+    color: rgba(255,255,255,.85);
+  }
+  .company-insight h3 { color: var(--teal); font-family: var(--font-serif); font-size: 1.2rem; margin-bottom: 1rem; }
+  .company-insight p { font-size: .9rem; line-height: 1.7; }
+  .company-insight p + p { margin-top: .8rem; }
+  .initiative-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(0,184,160,.15); border: 1px solid rgba(0,184,160,.3);
+    color: var(--teal); font-size: .75rem; font-weight: 600;
+    padding: .3rem .8rem; border-radius: 100px; margin-bottom: 1rem;
+  }
+  @media (max-width: 760px) { .company-grid { grid-template-columns: 1fr; } .company-stat-row { grid-template-columns: 1fr 1fr; } }
+
+  /* ── PROBLEMS ── */
+  #problems { background: var(--white); }
+  .problems-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .problem-card {
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem;
+    position: relative; overflow: hidden;
+    transition: box-shadow .25s, transform .2s;
+    background: var(--white);
+  }
+  .problem-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .problem-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-dark));
+  }
+  .problem-num {
+    font-family: var(--font-serif); font-size: 2rem; color: var(--teal-light);
+    line-height: 1; margin-bottom: .5rem;
+  }
+  .problem-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .6rem; color: var(--navy); }
+  .problem-card p { font-size: .88rem; color: var(--slate); line-height: 1.65; }
+  .problem-solution {
+    margin-top: .75rem; padding: .6rem .8rem;
+    background: var(--teal-light); border-radius: 6px;
+    font-size: .82rem; color: var(--teal-dark); font-weight: 500;
+  }
+  .problem-solution::before { content: '→ My solution: '; font-weight: 700; }
+
+  /* ── WHY ME ── */
+  #whyme { background: var(--mist); }
+  .whyme-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem;
+  }
+  .whyme-card {
+    background: var(--white); border-radius: var(--radius); padding: 1.5rem 1.75rem;
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: box-shadow .2s;
+  }
+  .whyme-card:hover { box-shadow: var(--shadow-md); }
+  .whyme-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--teal-light); display: flex; align-items: center;
+    justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+  }
+  .whyme-card h3 { font-size: .95rem; font-weight: 600; margin-bottom: .4rem; }
+  .whyme-card p { font-size: .85rem; color: var(--slate); line-height: 1.6; }
+  .highlight { color: var(--teal); font-weight: 700; }
+  @media (max-width: 700px) { .whyme-grid { grid-template-columns: 1fr; } }
+
+  /* ── 30-60-90 ── */
+  #plan { background: linear-gradient(135deg, var(--navy) 0%, #0D4B40 100%); color: #fff; }
+  #plan .section-title { color: #fff; }
+  #plan .section-subtitle { color: rgba(255,255,255,.7); }
+  .plan-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .plan-block {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius); padding: 2rem;
+    transition: background .2s;
+  }
+  .plan-block:hover { background: rgba(255,255,255,.11); }
+  .plan-period {
+    font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: .5rem;
+  }
+  .plan-block h3 {
+    font-family: var(--font-serif); font-size: 1.25rem; color: #fff; margin-bottom: 1rem;
+  }
+  .plan-items { list-style: none; }
+  .plan-items li {
+    font-size: .88rem; color: rgba(255,255,255,.8); padding: .5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    padding-left: 1.1rem; position: relative;
+  }
+  .plan-items li::before {
+    content: '▸'; position: absolute; left: 0; color: var(--teal); font-size: .75rem;
+    top: .55rem;
+  }
+  .plan-items li:last-child { border-bottom: none; }
+  .plan-tools {
+    margin-top: 1rem; font-size: .75rem; color: rgba(255,255,255,.5);
+    font-style: italic;
+  }
+  @media (max-width: 760px) { .plan-grid { grid-template-columns: 1fr; } }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); }
+  .project-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem; margin-top: 2.5rem;
+  }
+  .proj-card {
+    border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm); transition: box-shadow .25s, transform .2s;
+  }
+  .proj-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+  .proj-header {
+    padding: 1.5rem; background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    color: #fff;
+  }
+  .proj-tag {
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: .6rem;
+  }
+  .proj-header h3 { font-family: var(--font-serif); font-size: 1.15rem; }
+  .proj-body { padding: 1.5rem; }
+  .proj-row { margin-bottom: .75rem; }
+  .proj-row-label {
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: .2rem;
+  }
+  .proj-row p { font-size: .87rem; color: var(--slate); line-height: 1.6; }
+  .proj-result {
+    background: var(--teal-light); border-radius: 6px; padding: .6rem .9rem;
+    font-size: .85rem; font-weight: 600; color: var(--teal-dark); margin-top: .75rem;
+  }
+
+  /* ── FIT TABLE ── */
+  #fit { background: var(--mist); }
+  .fit-table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: .88rem; }
+  .fit-table th {
+    background: var(--navy); color: #fff; padding: .9rem 1rem;
+    text-align: left; font-weight: 600; font-size: .82rem; letter-spacing: .04em;
+  }
+  .fit-table td { padding: .9rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .fit-table tr:last-child td { border-bottom: none; }
+  .fit-table tr:hover td { background: rgba(0,184,160,.04); }
+  .check { color: var(--teal); font-weight: 700; }
+  @media (max-width: 700px) {
+    .fit-table thead { display: none; }
+    .fit-table tr { display: block; margin-bottom: 1rem; border: 1px solid var(--border); border-radius: var(--radius); }
+    .fit-table td { display: block; border-bottom: 1px solid var(--border); padding: .7rem 1rem; }
+    .fit-table td:last-child { border-bottom: none; }
+  }
+
+  /* ── CTA ── */
+  #cta {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+    color: #fff; text-align: center; padding: 80px 8%;
+  }
+  #cta .section-title { color: #fff; }
+  #cta p { color: rgba(255,255,255,.85); max-width: 560px; margin: 0 auto 2.5rem; font-size: 1rem; line-height: 1.7; }
+  .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-btn-white {
+    background: #fff; color: var(--teal-dark); font-weight: 700; font-size: .95rem;
+    padding: .9rem 2rem; border-radius: 8px; text-decoration: none;
+    transition: opacity .2s, transform .15s;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  }
+  .cta-btn-white:hover { opacity: .92; transform: translateY(-2px); }
+  .cta-btn-ghost {
+    background: transparent; color: #fff; font-weight: 600; font-size: .95rem;
+    padding: .9rem 2rem; border-radius: 8px; text-decoration: none;
+    border: 2px solid rgba(255,255,255,.5);
+    transition: border-color .2s, background .2s;
+  }
+  .cta-btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+  .contact-info { margin-top: 2rem; font-size: .88rem; color: rgba(255,255,255,.7); }
+  .contact-info a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,.5); text-align: center;
+    padding: 2rem; font-size: .82rem;
+  }
+  footer strong { color: rgba(255,255,255,.8); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Deepthi Rajesh <span>→ Eon Health</span></div>
+  <div class="nav-links">
+    <a href="#company">Company</a>
+    <a href="#problems">Problems</a>
+    <a href="#plan">30-60-90</a>
+    <a href="#projects">Projects</a>
+  </div>
+  <a href="#cta" class="nav-cta">Let's Talk ↗</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Jr. Data Analyst Intern · Eon Health</div>
+    <h1>How Deepthi Rajesh Will <em>Turn Patient Data Into Earlier Diagnoses</em> for Eon Health</h1>
+    <p class="hero-sub">
+      A finance-trained analyst with real pipeline experience — SQL, Python, BigQuery, Snowflake — ready to help Eon's data team scale the insights behind its 1,200-facility AI platform.
+    </p>
+    <div class="hero-buttons">
+      <a href="#plan" class="btn-primary">See My 30-60-90 Day Plan ↓</a>
+      <a href="#fit" class="btn-secondary">Why I'm a Fit</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">30%</div>
+      <div class="stat-label">Reporting Cycle Reduction</div>
+      <div class="stat-context">Cut monthly reporting time from 45 min → 31 min via SQL pipeline optimization at Choice Solutions.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">$45K</div>
+      <div class="stat-label">Billing Discrepancies Found</div>
+      <div class="stat-context">Python validation framework processed 10,000+ weekly transactions across AP/AR systems.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4.0</div>
+      <div class="stat-label">GPA · DePaul MS Business Analytics</div>
+      <div class="stat-context">Finance concentration — blending data engineering skills with healthcare financial fluency.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY UNDERSTANDING -->
+<section id="company">
+  <div class="reveal">
+    <div class="section-label">Company Understanding</div>
+    <h2 class="section-title">I Actually Know What Eon Does — And Why It Matters</h2>
+    <p class="section-subtitle">This isn't a generic application. I've studied Eon's mission, platform, and 2025 growth trajectory before writing a single line of code.</p>
+  </div>
+  <div class="company-grid reveal">
+    <div>
+      <div class="initiative-badge">🚀 December 2025 Launch</div>
+      <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:.8rem;">Eon 5.0 + Smart Validation™</h3>
+      <p style="color:var(--slate);font-size:.9rem;line-height:1.7;">
+        Eon just launched its 5.0 platform featuring Smart Validation™ — reducing clinical AI review time by 71%. This is the moment Eon is scaling fast, and the data team needs someone who can keep pace with accelerating data volumes across 1,200+ facilities.
+      </p>
+      <p style="color:var(--slate);font-size:.9rem;line-height:1.7;margin-top:.8rem;">
+        Founded by pulmonologist Dr. Aki Al-Zubaidi after seeing patients die from late-stage diagnoses that could have been caught earlier, Eon built an AI platform to extract incidental findings from radiology reports and ensure <em>no patient falls through the cracks.</em> They make money when health systems subscribe to EPM — and their clinical ROI story is compelling: one client scaled from 200 to 5,000 lung screening cases annually.
+      </p>
+      <div class="company-stat-row">
+        <div class="cstat"><div class="n">1,200+</div><div class="l">Facilities</div></div>
+        <div class="cstat"><div class="n">70+</div><div class="l">Health Systems</div></div>
+        <div class="cstat"><div class="n">71%</div><div class="l">AI Review Time Saved (5.0)</div></div>
+      </div>
+    </div>
+    <div class="company-insight">
+      <h3>Their Competitive Edge (in Plain English)</h3>
+      <p>Unlike EHR modules that stop at detection, Eon owns the <strong style="color:#fff;">entire post-detection lifecycle</strong> — validation, care planning, follow-up tracking, and navigation. That's a moat.</p>
+      <p>Competitors like Nuance or Epic's Pulse focus on detection; Eon focuses on what happens <em>after</em> the radiologist flags something. That's where patient outcomes are actually determined — and where the data analyst role I'm applying for creates real impact.</p>
+      <p>Their biggest vulnerability: as they scale to more disease states (lung, breast, pancreas, cardiovascular, liver, thyroid, kidney), data consistency and reporting accuracy across facilities becomes exponentially harder to maintain. That's exactly the problem I've solved at scale before.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section id="problems">
+  <div class="reveal">
+    <div class="section-label">Business Problems I Can Solve</div>
+    <h2 class="section-title">5 Real Challenges I'd Tackle From Day One</h2>
+    <p class="section-subtitle">Each tied to Eon's actual platform, growth stage, and clinical data infrastructure.</p>
+  </div>
+  <div class="problems-grid">
+    <div class="problem-card reveal">
+      <div class="problem-num">01</div>
+      <h3>Data Consistency Across 1,200+ Facilities</h3>
+      <p>With 70+ health systems sending radiology data in different formats and EHR environments, ensuring clean, standardized datasets for AI training and reporting is a daily battle.</p>
+      <div class="problem-solution">I built an automated Python validation framework at Choice Solutions handling 10,000+ weekly transactions, improving accuracy 15%.</div>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-num">02</div>
+      <h3>Slow Reporting Cycles Delay Clinical Action</h3>
+      <p>If dashboards are stale, clinicians make decisions on outdated patient cohort data — directly risking the outcomes Eon's mission depends on.</p>
+      <div class="problem-solution">Optimized SQL + BigQuery pipelines to cut reporting cycle time 30% — real-time insights for 15+ stakeholders.</div>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-num">03</div>
+      <h3>Multi-Disease-State Analytics Complexity</h3>
+      <p>Eon's 2025 expansion to 7+ disease states means analysts need to build dashboards and trend analyses across very different clinical datasets simultaneously.</p>
+      <div class="problem-solution">Consolidated 5,000+ records across legacy systems into Snowflake; reduced cross-team reporting errors 40%.</div>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-num">04</div>
+      <h3>Proving ROI to Health System Clients</h3>
+      <p>Eon's growth depends on renewing and expanding health system contracts — which requires analytics that clearly demonstrate patient outcome improvement and financial return.</p>
+      <div class="problem-solution">Built financial models and interactive Power BI dashboards reducing stakeholder alignment time 50% — I know how to tell data stories that close deals.</div>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-num">05</div>
+      <h3>Database Integrity at Scale</h3>
+      <p>As Smart Validation™ processes more AI outputs, the underlying database needs continuous QA — corrupt data in a clinical AI system is a patient safety risk, not just an analytics inconvenience.</p>
+      <div class="problem-solution">Variance analysis across 200+ expense categories with systematic validation — the same disciplined approach applies to clinical datasets.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section id="whyme">
+  <div class="reveal">
+    <div class="section-label">Why Me — Data-Backed</div>
+    <h2 class="section-title">Not Just Qualified. Contextually Ready.</h2>
+    <p class="section-subtitle">Every bullet below is tied to something Eon's data team actually needs — not a generic skills list.</p>
+  </div>
+  <div class="whyme-grid">
+    <div class="whyme-card reveal">
+      <div class="whyme-icon">🗄️</div>
+      <div>
+        <h3>SQL + BigQuery + Snowflake — Production Experience</h3>
+        <p>Optimized SQL data pipelines in BigQuery at Choice Solutions. Migrated 5,000+ records into Snowflake. Eon runs clinical data at scale — I've already done pipeline work at that level.</p>
+      </div>
+    </div>
+    <div class="whyme-card reveal">
+      <div class="whyme-icon">🐍</div>
+      <div>
+        <h3>Python for Automated Validation</h3>
+        <p>Built an <span class="highlight">automated data validation framework in Python</span> processing 10,000+ weekly transactions. Eon's JD asks for Python "as a plus" — I have production examples.</p>
+      </div>
+    </div>
+    <div class="whyme-card reveal">
+      <div class="whyme-icon">📊</div>
+      <div>
+        <h3>Tableau + Power BI + Excel (Advanced)</h3>
+        <p>Built interactive dashboards for executives across multiple clients. <span class="highlight">Reduced report generation time 40%</span> at Big Bulls via Power BI automation. Can make Eon's clinical data beautiful and actionable.</p>
+      </div>
+    </div>
+    <div class="whyme-card reveal">
+      <div class="whyme-icon">💬</div>
+      <div>
+        <h3>Translating Technical Findings for Non-Technical Stakeholders</h3>
+        <p>Delivered monthly portfolio reports to 12+ accounts; standardized KPI definitions for cross-functional teams. Eon's analysts interface with clinicians — communication is not optional.</p>
+      </div>
+    </div>
+    <div class="whyme-card reveal">
+      <div class="whyme-icon">🏦</div>
+      <div>
+        <h3>Finance + Analytics Hybrid — Rare Combination</h3>
+        <p>MS Business Analytics with Finance concentration + real financial modeling experience. Eon needs analysts who understand the <span class="highlight">business value of patient data</span>, not just the technical pipeline.</p>
+      </div>
+    </div>
+    <div class="whyme-card reveal">
+      <div class="whyme-icon">📋</div>
+      <div>
+        <h3>Documented, Replicable Methodology</h3>
+        <p>The JD specifically mentions "meticulous documentation" — I've standardized KPI definitions and reporting methodology across organizations. Documentation isn't an afterthought for me; it's how I work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 30-60-90 -->
+<section id="plan">
+  <div class="reveal">
+    <div class="section-label">My Plan for Eon</div>
+    <h2 class="section-title">30-60-90 Day Impact Plan</h2>
+    <p class="section-subtitle" style="color:rgba(255,255,255,.7)">Specific. Deliverable-focused. Built around Eon's actual data infrastructure and clinical mission.</p>
+  </div>
+  <div class="plan-grid">
+    <div class="plan-block reveal">
+      <div class="plan-period">Day 1–30</div>
+      <h3>Learn, Listen, Audit</h3>
+      <ul class="plan-items">
+        <li>Map Eon's full data pipeline from EHR ingestion → EPM → reporting layer</li>
+        <li>Audit existing SQL queries for optimization opportunities</li>
+        <li>Shadow nurse navigators to understand clinical data in context</li>
+        <li>Document data sources, schemas, and current reporting cadences</li>
+        <li>Identify top 3 data quality issues in current dashboards</li>
+        <li>Learn Eon's disease-state-specific data models (lung, breast, pancreas first)</li>
+      </ul>
+      <div class="plan-tools">Tools: SQL, Snowflake, Excel, internal documentation</div>
+    </div>
+    <div class="plan-block reveal">
+      <div class="plan-period">Day 31–60</div>
+      <h3>First Deliverables</h3>
+      <ul class="plan-items">
+        <li>Deliver a cleaned, documented dataset for one disease-state cohort</li>
+        <li>Build a reproducible exploratory analysis report with trend identification</li>
+        <li>Create a reusable dashboard template for facility-level reporting</li>
+        <li>Implement automated data validation checks (Python scripts)</li>
+        <li>Propose and document at least one SQL pipeline improvement</li>
+        <li>Present findings to the data team with clear non-technical summary</li>
+      </ul>
+      <div class="plan-tools">Tools: Python, SQL, Tableau / Power BI, BigQuery</div>
+    </div>
+    <div class="plan-block reveal">
+      <div class="plan-period">Day 61–90</div>
+      <h3>Measurable Impact</h3>
+      <ul class="plan-items">
+        <li>Reduce at least one reporting cycle by ≥ 20% via pipeline optimization</li>
+        <li>Zero data accuracy errors in the validation framework I own</li>
+        <li>Dashboard adopted by at least 2 internal teams for regular use</li>
+        <li>Cross-disease-state trend analysis comparing adherence rates by facility tier</li>
+        <li>Documented methodology handed off — no single-point-of-failure</li>
+        <li>Actionable insight presented to SVP Data & Analytics</li>
+      </ul>
+      <div class="plan-tools">Tools: Python, SQL, R (if needed), Power BI, Excel</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">Relevant Project Showcase</div>
+    <h2 class="section-title">Work That Mirrors Eon's Challenges</h2>
+    <p class="section-subtitle">Not hypothetical coursework — real deliverables with measurable outcomes.</p>
+  </div>
+  <div class="project-cards">
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <div class="proj-tag">Data Pipeline · Business Intelligence</div>
+        <h3>Choice Solutions: BigQuery + Snowflake Data Platform</h3>
+      </div>
+      <div class="proj-body">
+        <div class="proj-row">
+          <div class="proj-row-label">The Problem</div>
+          <p>A multi-client organization had fragmented data across legacy systems. 15+ stakeholders lacked real-time visibility; reporting took 45+ minutes per cycle.</p>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-label">My Approach</div>
+          <p>Optimized SQL pipelines in BigQuery, built an automated Python validation framework for 10,000+ weekly transactions, and migrated 5,000+ records into Snowflake with centralized data governance.</p>
+        </div>
+        <div class="proj-result">↑ 15% data accuracy · ↓ 30% reporting time · $45K billing discrepancies identified · 40% fewer cross-team errors</div>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <div class="proj-tag">Regression Analysis · Dashboard</div>
+        <h3>Super Bowl Advertising ROI Analytics</h3>
+      </div>
+      <div class="proj-body">
+        <div class="proj-row">
+          <div class="proj-row-label">The Problem</div>
+          <p>How do you predict campaign engagement ROI across 500+ ad campaigns to inform a $5M media allocation strategy? A classic "clean, analyze, visualize" problem — exactly what this role requires.</p>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-label">My Approach</div>
+          <p>Cleaned/preprocessed 500+ campaign rows using R + SQL. Multiple regression analysis. Tableau visualizations. Interactive Power BI dashboard for executive presentation.</p>
+        </div>
+        <div class="proj-result">82% prediction accuracy · 20% higher ROI for premium categories identified · presented to executives</div>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <div class="proj-tag">Financial Modeling · Market Analysis</div>
+        <h3>Uber vs. Lyft Investment Analysis</h3>
+      </div>
+      <div class="proj-body">
+        <div class="proj-row">
+          <div class="proj-row-label">The Problem</div>
+          <p>Deriving intrinsic value from large messy market datasets while modeling competitive dynamics — the same skills needed to build Eon's facility-level ROI dashboards for health system clients.</p>
+        </div>
+        <div class="proj-row">
+          <div class="proj-row-label">My Approach</div>
+          <p>SQL + Excel data gathering on a $144B global market. DCF model in Excel + Python. Industry analysis covering AV trends and regulatory risk factors.</p>
+        </div>
+        <div class="proj-result">Intrinsic value of ~$80.10/share derived · BUY recommendation supported by data · presented to investment committee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT TABLE -->
+<section id="fit">
+  <div class="reveal">
+    <div class="section-label">Point-by-Point Fit</div>
+    <h2 class="section-title">Every JD Requirement — Mapped to Evidence</h2>
+    <p class="section-subtitle">I read the job description carefully. Here's exactly how I match it.</p>
+  </div>
+  <div style="overflow-x:auto;" class="reveal">
+  <table class="fit-table">
+    <thead>
+      <tr>
+        <th>Eon Requirement</th>
+        <th>My Evidence</th>
+        <th>Match</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>SQL proficiency for querying & data manipulation</td>
+        <td>BigQuery pipelines at Choice Solutions; SQL used in every role and project; Super Bowl analytics (SQL data cleaning)</td>
+        <td class="check">✓ Strong</td>
+      </tr>
+      <tr>
+        <td>Advanced Excel (pivot tables, VLOOKUPs, data cleaning)</td>
+        <td>Advanced Excel at Big Bulls — 8 portfolios, $2M+ AUM; pivot tables for financial models; listed as key skill across 3 roles</td>
+        <td class="check">✓ Strong</td>
+      </tr>
+      <tr>
+        <td>Tableau / Power BI visualization</td>
+        <td>Tableau: Freelance Analyst (Google Analytics integration); Power BI: Big Bulls (saved 40% report time); Super Bowl Dashboard (Power BI)</td>
+        <td class="check">✓ Strong</td>
+      </tr>
+      <tr>
+        <td>Python or R (plus)</td>
+        <td>Python: automated validation framework (10K+ transactions/week); R: Super Bowl regression (82% accuracy); Uber DCF model in Python</td>
+        <td class="check">✓ Strong</td>
+      </tr>
+      <tr>
+        <td>Data collection, cleaning, preprocessing</td>
+        <td>Snowflake migration (5,000+ records); BigQuery data cleaning; 500+ campaigns cleaned in R+SQL; core activity in every role</td>
+        <td class="check">✓ Strong</td>
+      </tr>
+      <tr>
+        <td>EDA — trends, patterns, anomalies</td>
+        <td>Variance analysis across 200+ expense categories; anomaly detection ($45K billing discrepancies); Super Bowl ROI pattern analysis</td>
+        <td class="check">✓ Strong</td>
+      </tr>
+      <tr>
+        <td>Explaining technical findings to non-technical stakeholders</td>
+        <td>Monthly reports to 12+ investment clients (95% satisfaction); standardized KPI definitions for cross-functional teams; reduced alignment time 50%</td>
+        <td class="check">✓ Strong</td>
+      </tr>
+      <tr>
+        <td>Database maintenance & data integrity</td>
+        <td>Centralized data governance in Snowflake; automated validation framework; 100% regulatory adherence in compliance audits</td>
+        <td class="check">✓ Strong</td>
+      </tr>
+      <tr>
+        <td>Documentation of processes & methodologies</td>
+        <td>Standardized KPI definitions and reporting methodology for QBRs; every pipeline change documented for replication across 5+ client engagements</td>
+        <td class="check">✓ Strong</td>
+      </tr>
+      <tr>
+        <td>Self-starter, collaborative spirit, proactive</td>
+        <td>Finance Club President; freelance analyst managing 5 client relationships independently; Deloitte Data Analytics Challenge Finalist</td>
+        <td class="check">✓ Strong</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="reveal">
+    <h2 class="section-title" style="margin-bottom:1rem;">Let's talk about what I can build for Eon Health in week one.</h2>
+    <p>I'm a fast learner with production-level data experience, a 4.0 GPA in business analytics, and a genuine mission alignment with Eon's vision of making patients healthier and healthcare affordable. I'd love 20 minutes to walk through my 30-60-90 plan with your team.</p>
+    <div class="cta-buttons">
+      <a href="https://www.linkedin.com/in/deepthi-rajesh" class="cta-btn-white" target="_blank">Connect on LinkedIn ↗</a>
+      <a href="mailto:deepthi.singh66@gmail.com" class="cta-btn-ghost">Email Deepthi ↗</a>
+      <a href="#" class="cta-btn-ghost" download>Download Resume ↓</a>
+    </div>
+    <p class="contact-info">
+      📍 Chicago, IL (remote-ready) &nbsp;·&nbsp;
+      📞 312-404-6339 &nbsp;·&nbsp;
+      ✉️ <a href="mailto:deepthi.singh66@gmail.com">deepthi.singh66@gmail.com</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  Built by <strong>Deepthi Rajesh</strong> — specifically for Eon Health's Jr. Data Analyst Intern role &nbsp;·&nbsp; May 2026
+</footer>
+
+<script>
+  // Intersection Observer for scroll reveals
+  const els = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (i % 3) * 0.08 + 's';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
